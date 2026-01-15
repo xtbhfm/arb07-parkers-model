@@ -1,0 +1,778 @@
+<!DOCTYPE html><html><head><title></title><meta charset="utf-8"><style>* {
+	box-sizing: border-box;
+}
+
+html {
+	font-size: 100%;
+}
+
+body {
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell',
+		'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+	line-height: 1.6;
+	font-size: 0.6875em; /* 11 pt */
+	color: #111;
+	margin: 0;
+}
+
+body > :first-child {
+	padding-top: 0;
+	margin-top: 0;
+}
+
+body > :last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0;
+	padding: 0.5em 0 0.25em;
+}
+
+h5,
+h6 {
+	padding: 0;
+}
+
+h5 {
+	font-size: 1em;
+}
+
+h6 {
+	font-size: 0.875em;
+	text-transform: uppercase;
+}
+
+p {
+	margin: 0.25em 0 1em;
+}
+
+blockquote {
+	margin: 0.5em 0 1em;
+	padding-left: 0.5em;
+	padding-right: 1em;
+	border-left: 4px solid gainsboro;
+	font-style: italic;
+}
+
+ul,
+ol {
+	margin: 0;
+	margin-left: 1em;
+	padding: 0 1.5em 0.5em;
+}
+
+pre {
+	white-space: pre-wrap;
+}
+
+h1 code,
+h2 code,
+h3 code,
+h4 code,
+h5 code,
+h6 code,
+p code,
+li code,
+pre code {
+	background-color: #f8f8f8;
+	padding: 0.1em 0.375em;
+	border: 1px solid #f8f8f8;
+	border-radius: 0.25em;
+	font-family: monospace;
+	font-size: 1.2em;
+}
+
+pre code {
+	display: block;
+	padding: 0.5em;
+}
+
+.page-break {
+	page-break-after: always;
+}
+
+img {
+	max-width: 100%;
+	margin: 1em 0;
+}
+
+table {
+	border-spacing: 0;
+	border-collapse: collapse;
+	display: block;
+	margin: 0 0 1em;
+	width: 100%;
+	overflow: auto;
+}
+
+table th,
+table td {
+	padding: 0.5em 1em;
+	border: 1px solid gainsboro;
+}
+
+table th {
+	font-weight: 600;
+}
+
+table tr {
+	background-color: white;
+	border-top: 1px solid gainsboro;
+}
+
+table tr:nth-child(2n) {
+	background-color: whitesmoke;
+}
+/*# sourceURL=/Users/noahmuhirwa/.npm/_npx/55158e48eb5c59f7/node_modules/md-to-pdf/markdown.css*/</style><style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em
+}
+code.hljs {
+  padding: 3px 5px
+}
+/*!
+  Theme: GitHub
+  Description: Light theme as seen on github.com
+  Author: github.com
+  Maintainer: @Hirse
+  Updated: 2021-05-15
+
+  Outdated base version: https://github.com/primer/github-syntax-light
+  Current colors taken from GitHub's CSS
+*/
+.hljs {
+  color: #24292e;
+  background: #ffffff
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  /* prettylights-syntax-keyword */
+  color: #d73a49
+}
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  /* prettylights-syntax-entity */
+  color: #6f42c1
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  /* prettylights-syntax-constant */
+  color: #005cc5
+}
+.hljs-regexp,
+.hljs-string,
+.hljs-meta .hljs-string {
+  /* prettylights-syntax-string */
+  color: #032f62
+}
+.hljs-built_in,
+.hljs-symbol {
+  /* prettylights-syntax-variable */
+  color: #e36209
+}
+.hljs-comment,
+.hljs-code,
+.hljs-formula {
+  /* prettylights-syntax-comment */
+  color: #6a737d
+}
+.hljs-name,
+.hljs-quote,
+.hljs-selector-tag,
+.hljs-selector-pseudo {
+  /* prettylights-syntax-entity-tag */
+  color: #22863a
+}
+.hljs-subst {
+  /* prettylights-syntax-storage-modifier-import */
+  color: #24292e
+}
+.hljs-section {
+  /* prettylights-syntax-markup-heading */
+  color: #005cc5;
+  font-weight: bold
+}
+.hljs-bullet {
+  /* prettylights-syntax-markup-list */
+  color: #735c0f
+}
+.hljs-emphasis {
+  /* prettylights-syntax-markup-italic */
+  color: #24292e;
+  font-style: italic
+}
+.hljs-strong {
+  /* prettylights-syntax-markup-bold */
+  color: #24292e;
+  font-weight: bold
+}
+.hljs-addition {
+  /* prettylights-syntax-markup-inserted */
+  color: #22863a;
+  background-color: #f0fff4
+}
+.hljs-deletion {
+  /* prettylights-syntax-markup-deleted */
+  color: #b31d28;
+  background-color: #ffeef0
+}
+.hljs-char.escape_,
+.hljs-link,
+.hljs-params,
+.hljs-property,
+.hljs-punctuation,
+.hljs-tag {
+  /* purposely ignored */
+  
+}/*# sourceURL=/Users/noahmuhirwa/.npm/_npx/55158e48eb5c59f7/node_modules/highlight.js/styles/github.css*/</style></head>
+	<body class="">
+		<h1 id="kalshi-data-hierarchy-top-to-bottom">Kalshi Data Hierarchy: Top to Bottom</h1>
+<p>A complete guide to understanding Kalshi's API structure for market matching.</p>
+<hr>
+<h2 id="level-1-series-1-api-call">Level 1: SERIES (1 API Call)</h2>
+<pre><code>GET /series
+│
+└── Returns all market series (categories/topics)
+</code></pre>
+<h3 id="series-response-structure">Series Response Structure</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ticker</td>
+<td><code>KXBTC</code></td>
+<td>Series identifier</td>
+</tr>
+<tr>
+<td>title</td>
+<td><code>Bitcoin Price</code></td>
+<td>Human-readable name</td>
+</tr>
+<tr>
+<td>category</td>
+<td><code>Crypto</code></td>
+<td>Broad classification</td>
+</tr>
+</tbody></table>
+<h3 id="example-series">Example Series</h3>
+<table>
+<thead>
+<tr>
+<th>Ticker</th>
+<th>Title</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>KXBTC</td>
+<td>Bitcoin Price</td>
+<td>Crypto</td>
+</tr>
+<tr>
+<td>KXINX</td>
+<td>S&amp;P 500</td>
+<td>Financials</td>
+</tr>
+<tr>
+<td>KXFOMC</td>
+<td>Federal Reserve Decisions</td>
+<td>Economics</td>
+</tr>
+<tr>
+<td>KXNFL</td>
+<td>NFL Games</td>
+<td>Sports</td>
+</tr>
+</tbody></table>
+<h3 id="what-you-get-at-level-1">What You Get at Level 1</h3>
+<ul>
+<li>✅ All topics Kalshi covers</li>
+<li>✅ Series ticker prefixes (KXBTC, KXINX, etc.)</li>
+<li>✅ Category classification</li>
+<li>❌ No events</li>
+<li>❌ No markets</li>
+<li>❌ No prices</li>
+</ul>
+<hr>
+<h2 id="level-2-events-1-more-api-call">Level 2: EVENTS (1 more API Call)</h2>
+<pre><code>GET /events?series_ticker=KXBTC&amp;status=open
+│
+└── Returns all events in a series
+</code></pre>
+<h3 id="event-response-structure">Event Response Structure</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>event_ticker</td>
+<td><code>KXBTC-26JAN31</code></td>
+<td>Event identifier with encoded date</td>
+</tr>
+<tr>
+<td>title</td>
+<td><code>Bitcoin price on January 31, 2026</code></td>
+<td>Human-readable question</td>
+</tr>
+<tr>
+<td>sub_title</td>
+<td><code>End of day price</code></td>
+<td>Additional context</td>
+</tr>
+<tr>
+<td>mutually_exclusive</td>
+<td><code>true</code></td>
+<td>Whether markets are exclusive</td>
+</tr>
+</tbody></table>
+<h3 id="example-events-under-kxbtc-series">Example Events (under KXBTC series)</h3>
+<table>
+<thead>
+<tr>
+<th>Event Ticker</th>
+<th>Title</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>KXBTC-26JAN31</td>
+<td>Bitcoin price on January 31, 2026</td>
+</tr>
+<tr>
+<td>KXBTC-26FEB28</td>
+<td>Bitcoin price on February 28, 2026</td>
+</tr>
+<tr>
+<td>KXBTC-26MAR31</td>
+<td>Bitcoin price on March 31, 2026</td>
+</tr>
+</tbody></table>
+<h3 id="event-ticker-breakdown">Event Ticker Breakdown</h3>
+<pre><code>KXBTC-26JAN31
+│ │    │  │
+│ │    │  └── 31 = Day (31st)
+│ │    └── JAN = Month (January)
+│ └── 26 = Year (2026)
+└── KXBTC = Series (Bitcoin)
+</code></pre>
+<h3 id="what-you-get-at-level-2">What You Get at Level 2</h3>
+<ul>
+<li>✅ Event tickers (with encoded dates)</li>
+<li>✅ Event titles</li>
+<li>✅ Whether markets are mutually exclusive</li>
+<li>❌ No individual markets</li>
+<li>❌ No prices</li>
+<li>❌ No thresholds yet</li>
+</ul>
+<hr>
+<h2 id="level-3-markets-1-more-api-call-per-event">Level 3: MARKETS (1 more API Call per Event)</h2>
+<pre><code>GET /markets?event_ticker=KXBTC-26JAN31
+│
+└── Returns all markets within an event
+</code></pre>
+<h3 id="market-response-structure">Market Response Structure</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ticker</td>
+<td><code>KXBTC-26JAN31-T100000</code></td>
+<td>Market ID with threshold</td>
+</tr>
+<tr>
+<td>title</td>
+<td><code>Bitcoin above $100,000?</code></td>
+<td>Question</td>
+</tr>
+<tr>
+<td>yes_bid</td>
+<td><code>45</code></td>
+<td>Best bid price (cents)</td>
+</tr>
+<tr>
+<td>yes_ask</td>
+<td><code>48</code></td>
+<td>Best ask price (cents)</td>
+</tr>
+<tr>
+<td>no_bid</td>
+<td><code>52</code></td>
+<td>No side bid</td>
+</tr>
+<tr>
+<td>no_ask</td>
+<td><code>55</code></td>
+<td>No side ask</td>
+</tr>
+<tr>
+<td>volume</td>
+<td><code>50000</code></td>
+<td>Total volume</td>
+</tr>
+<tr>
+<td>rules_primary</td>
+<td><code>Resolves Yes if...</code></td>
+<td>Resolution rules (often empty)</td>
+</tr>
+<tr>
+<td>expiration_time</td>
+<td><code>2026-01-31T23:59:00Z</code></td>
+<td>When market expires</td>
+</tr>
+</tbody></table>
+<h3 id="example-markets-under-kxbtc-26jan31-event">Example Markets (under KXBTC-26JAN31 event)</h3>
+<table>
+<thead>
+<tr>
+<th>Market Ticker</th>
+<th>Title</th>
+<th>Yes Price</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>KXBTC-26JAN31-T80000</td>
+<td>Bitcoin above $80,000?</td>
+<td>93¢</td>
+</tr>
+<tr>
+<td>KXBTC-26JAN31-T90000</td>
+<td>Bitcoin above $90,000?</td>
+<td>79¢</td>
+</tr>
+<tr>
+<td>KXBTC-26JAN31-T100000</td>
+<td>Bitcoin above $100,000?</td>
+<td>46¢</td>
+</tr>
+<tr>
+<td>KXBTC-26JAN31-T110000</td>
+<td>Bitcoin above $110,000?</td>
+<td>23¢</td>
+</tr>
+<tr>
+<td>KXBTC-26JAN31-T120000</td>
+<td>Bitcoin above $120,000?</td>
+<td>9¢</td>
+</tr>
+</tbody></table>
+<h3 id="market-ticker-breakdown">Market Ticker Breakdown</h3>
+<pre><code>KXBTC-26JAN31-T100000
+│ │    │       │
+│ │    │       └── T100000 = Threshold $100,000
+│ │    │           (T = "at or above")
+│ │    │           (B = "below" in some series)
+│ │    │
+│ │    └── 26JAN31 = Date (January 31, 2026)
+│ │
+│ └── BTC = Asset (Bitcoin)
+│
+└── KX = Kalshi Exchange prefix
+</code></pre>
+<h3 id="what-you-get-at-level-3">What You Get at Level 3</h3>
+<ul>
+<li>✅ Individual market tickers (with encoded thresholds)</li>
+<li>✅ Prices (yes_bid, yes_ask, no_bid, no_ask)</li>
+<li>✅ Volume, liquidity, open interest</li>
+<li>✅ rules_primary (sometimes)</li>
+<li>✅ expiration_time</li>
+</ul>
+<hr>
+<h2 id="full-ticker-decoding-guide">Full Ticker Decoding Guide</h2>
+<h3 id="crypto-markets">Crypto Markets</h3>
+<table>
+<thead>
+<tr>
+<th>Ticker</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>KXBTC-26JAN31-T100000</code></td>
+<td>Bitcoin ≥ $100,000 on Jan 31, 2026</td>
+</tr>
+<tr>
+<td><code>KXETH-26FEB28-T5000</code></td>
+<td>Ethereum ≥ $5,000 on Feb 28, 2026</td>
+</tr>
+</tbody></table>
+<h3 id="stocksindex-markets">Stocks/Index Markets</h3>
+<table>
+<thead>
+<tr>
+<th>Ticker</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>KXINX-26JAN17-B5900</code></td>
+<td>S&amp;P 500 below 5,900 on Jan 17, 2026</td>
+</tr>
+<tr>
+<td><code>KXINXMINW-26JAN17-B5875</code></td>
+<td>S&amp;P 500 weekly min below 5,875</td>
+</tr>
+</tbody></table>
+<p>Note: <code>B</code> = Below, <code>MINW</code> = Weekly Minimum</p>
+<h3 id="fedeconomics-markets">Fed/Economics Markets</h3>
+<table>
+<thead>
+<tr>
+<th>Ticker</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>KXFOMC-26JAN-CUT</code></td>
+<td>Fed cuts rates at January 2026 FOMC</td>
+</tr>
+<tr>
+<td><code>KXFOMC-26JAN-HOLD</code></td>
+<td>Fed holds rates at January 2026 FOMC</td>
+</tr>
+<tr>
+<td><code>KXFOMC-26JAN-HIKE</code></td>
+<td>Fed hikes rates at January 2026 FOMC</td>
+</tr>
+</tbody></table>
+<h3 id="politics-markets">Politics Markets</h3>
+<table>
+<thead>
+<tr>
+<th>Ticker</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>KXPRES-28-DJT</code></td>
+<td>Trump wins 2028 presidential election</td>
+</tr>
+<tr>
+<td><code>KXHOUSE-26-GOP</code></td>
+<td>Republicans win House in 2026</td>
+</tr>
+</tbody></table>
+<h3 id="sports-markets">Sports Markets</h3>
+<table>
+<thead>
+<tr>
+<th>Ticker</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>KXNFL-SB60-KC</code></td>
+<td>Kansas City Chiefs win Super Bowl 60</td>
+</tr>
+<tr>
+<td><code>KXNFL-SB60-PHI</code></td>
+<td>Philadelphia Eagles win Super Bowl 60</td>
+</tr>
+</tbody></table>
+<h3 id="date-format-reference">Date Format Reference</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>26JAN31</code></td>
+<td>January 31, 2026</td>
+</tr>
+<tr>
+<td><code>26FEB</code></td>
+<td>February 2026 (no specific day)</td>
+</tr>
+<tr>
+<td><code>26Q1</code></td>
+<td>Q1 2026</td>
+</tr>
+<tr>
+<td><code>26</code></td>
+<td>Year 2026</td>
+</tr>
+</tbody></table>
+<h3 id="threshold-prefix-reference">Threshold Prefix Reference</h3>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>T</code></td>
+<td>At or above (Threshold)</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>Below</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>Range</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="complete-hierarchy-visual">Complete Hierarchy Visual</h2>
+<pre><code>SERIES (Level 1) ─── 1 API call: GET /series
+│
+│   ticker: KXBTC
+│   title: "Bitcoin Price"
+│   category: "Crypto"
+│
+└── EVENTS (Level 2) ─── 1 API call: GET /events?series_ticker=KXBTC
+    │
+    │   event_ticker: KXBTC-26JAN31
+    │   title: "Bitcoin price on January 31, 2026"
+    │   mutually_exclusive: true
+    │
+    └── MARKETS (Level 3) ─── 1 API call: GET /markets?event_ticker=KXBTC-26JAN31
+        │
+        ├── KXBTC-26JAN31-T80000   → BTC ≥ $80k   @ 93¢
+        ├── KXBTC-26JAN31-T90000   → BTC ≥ $90k   @ 79¢
+        ├── KXBTC-26JAN31-T100000  → BTC ≥ $100k  @ 46¢
+        ├── KXBTC-26JAN31-T110000  → BTC ≥ $110k  @ 23¢
+        └── KXBTC-26JAN31-T120000  → BTC ≥ $120k  @ 9¢
+</code></pre>
+<hr>
+<h2 id="api-call-summary">API Call Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Endpoint</th>
+<th>Returns</th>
+<th>Calls Needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Series</td>
+<td><code>GET /series</code></td>
+<td>All topic categories</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2. Events</td>
+<td><code>GET /events?series_ticker=X</code></td>
+<td>All events in a series</td>
+<td>1 per series</td>
+</tr>
+<tr>
+<td>3. Markets</td>
+<td><code>GET /markets?event_ticker=X</code></td>
+<td>All markets + prices</td>
+<td>1 per event</td>
+</tr>
+</tbody></table>
+<h3 id="total-calls-to-scan-everything">Total Calls to Scan Everything</h3>
+<pre><code>1 call for series list
++ N calls for events (one per series you care about)
++ M calls for markets (one per event)
+= 1 + N + M total calls
+
+Example: 10 series × 5 events each × 1 market call
+= 1 + 10 + 50 = 61 API calls
+At 30 req/min = ~2 minutes
+</code></pre>
+<hr>
+<h2 id="what-each-level-gives-you-for-matching">What Each Level Gives You for Matching</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Matching Data Available</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Series</td>
+<td>Topic (BTC, S&amp;P, Fed, NFL) + Category</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>Date (from ticker) + Title keywords</td>
+</tr>
+<tr>
+<td>Market</td>
+<td>Threshold (from ticker) + Prices + Rules (sometimes)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="comparison-kalshi-vs-polymarket">Comparison: Kalshi vs Polymarket</h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Kalshi</th>
+<th>Polymarket</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API calls for full data</td>
+<td>3+ (series → events → markets)</td>
+<td>1 (everything nested)</td>
+</tr>
+<tr>
+<td>Prices in event call</td>
+<td>❌ No</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td>Resolution rules</td>
+<td>Often empty</td>
+<td>In description field</td>
+</tr>
+<tr>
+<td>Rate limit</td>
+<td>30 req/min</td>
+<td>~Unlimited</td>
+</tr>
+<tr>
+<td>Market ID format</td>
+<td>Encoded ticker</td>
+<td>Hex hash (conditionId)</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>Generated for arbitrage market matching reference</em></p>
+
+	
+
+</body></html>
